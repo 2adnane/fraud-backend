@@ -18,4 +18,18 @@
     <module>backend_FinTech/audit-service</module>
     <module>backend_FinTech/notification-service</module>
   </modules>
+  <build>
+    <plugins>
+      <!-- Coverage measurement only: no threshold yet. A blocking gate (80%) is decided after the first real numbers. -->
+      <plugin>
+        <groupId>org.jacoco</groupId>
+        <artifactId>jacoco-maven-plugin</artifactId>
+        <version>0.8.13</version>
+        <executions>
+          <execution><id>jacoco-prepare</id><goals><goal>prepare-agent</goal></goals></execution>
+          <execution><id>jacoco-report</id><phase>test</phase><goals><goal>report</goal></goals></execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
 </project>
